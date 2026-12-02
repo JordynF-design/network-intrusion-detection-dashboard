@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Local data and secrets
+.env
+*.db
+captured_packets.jsonl
+
+# macOS
+.DS_Store

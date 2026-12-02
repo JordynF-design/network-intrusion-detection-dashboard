@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Intrusion Detection Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Network Security Monitor</h1>
+            <p>Network Intrusion Detection & Monitoring Dashboard</p>
+        </div>
+        <div class="status">
+            <span class="status-dot"></span>
+            Monitoring Dashboard
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="welcome">
+            <div>
+                <h2>Network Overview</h2>
+                <p>Monitor network activity and review security events.</p>
+            </div>
+            <span class="tag">LOCAL MONITORING</span>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <p>Total Packets</p>
+                <h2 id="total-packets">0</h2>
+                <span>Packets analyzed</span>
+            </article>
+
+            <article class="stat-card">
+                <p>Active IP Addresses</p>
+                <h2 id="active-ips">0</h2>
+                <span>Unique source addresses</span>
+            </article>
+
+            <article class="stat-card">
+                <p>Suspicious Events</p>
+                <h2 id="suspicious-events">0</h2>
+                <span>Events flagged for review</span>
+            </article>
+
+            <article class="stat-card">
+                <p>Protocols Detected</p>
+                <h2 id="protocol-count">0</h2>
+                <span>Protocol types observed</span>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2>Network Traffic</h2>
+           <p>Cumulative packet count over the 10 most recent network records.</p>
+           <div id="traffic-chart" class="chart-placeholder">
+    <canvas id="traffic-canvas"></canvas>
+</div>
+        </section>
+
+        <section class="panel">
+            <h2>Recent Network Activity</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Source IP</th>
+                            <th>Destination IP</th>
+                            <th>Protocol</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activity-table">
+                        <tr>
+                            <td colspan="4">No network activity recorded yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Security Alerts</h2>
+            <div id="alerts-list">
+                <p class="empty-state">No security alerts recorded.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Network Security Monitor | Educational Project</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
